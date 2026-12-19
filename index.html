@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FirstHour — Hacked? Your rescue kit</title>
+<meta name="description" content="Your WhatsApp got hacked, you shared an OTP, or your SIM died? FirstHour walks you through the first hour, step by step, and writes your warning messages and incident report.">
+<style>
+  :root{
+    --bg:#0f1512; --panel:#17201b; --panel2:#1e2a23; --line:#2b3a31;
+    --ink:#eef4f0; --muted:#9fb1a6; --green:#27c27a; --green-d:#169a5d;
+    --red:#ff5a4e; --amber:#ffb340; --radius:16px;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.5}
+  .wrap{max-width:720px;margin:0 auto;padding:18px 16px 60px}
+  header{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+  header svg{width:38px;height:38px;flex:none}
+  .brand{font-weight:800;font-size:1.25rem;letter-spacing:-.02em}
+  .brand small{display:block;font-weight:500;font-size:.8rem;color:var(--muted)}
+  .hero{background:linear-gradient(135deg,#3a1411,#1a1210);border:1px solid #5a2520;border-radius:var(--radius);padding:22px;margin-bottom:18px}
+  .hero h1{margin:0 0 6px;font-size:1.7rem;line-height:1.2;letter-spacing:-.02em}
+  .hero p{margin:0;color:#f1c9c4}
+  h2{font-size:1.15rem;margin:26px 0 12px}
+  .grid{display:grid;gap:12px}
+  .choice{display:flex;gap:14px;align-items:center;text-align:left;width:100%;background:var(--panel);border:1.5px solid var(--line);border-radius:var(--radius);padding:16px;color:var(--ink);font:inherit;cursor:pointer}
+  .choice:hover{border-color:var(--green)}
+  .choice .ic{font-size:1.8rem;width:44px;text-align:center;flex:none}
+  .choice b{display:block;font-size:1.05rem}
+  .choice b{color:var(--ink)}
+  .choice span span{color:var(--muted);font-size:.9rem}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+  .topbar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+  .back{background:none;border:none;color:var(--muted);font:inherit;cursor:pointer;padding:0}
+  .clock{background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:.85rem;color:var(--amber);font-variant-numeric:tabular-nums}
+  .progress{height:10px;background:var(--panel2);border-radius:999px;overflow:hidden;margin:10px 0 4px}
+  .progress div{height:100%;width:0;background:var(--green);transition:width .3s}
+  .ptext{font-size:.85rem;color:var(--muted)}
+  .alert{border-left:4px solid var(--red);background:#2a1614;border-radius:10px;padding:12px 14px;margin-bottom:14px;color:#ffd9d5}
+  .step{display:flex;gap:12px;padding:14px 0;border-top:1px solid var(--line)}
+  .step:first-child{border-top:none;padding-top:4px}
+  .step input{appearance:none;-webkit-appearance:none;width:26px;height:26px;border:2px solid var(--muted);border-radius:8px;flex:none;margin-top:2px;cursor:pointer;display:grid;place-items:center}
+  .step input:checked{background:var(--green);border-color:var(--green)}
+  .step input:checked::after{content:"✓";color:#06210f;font-weight:900}
+  .step b{display:block}
+  .step p{margin:3px 0 0;color:var(--muted);font-size:.93rem}
+  .step .when{color:var(--green);font-size:.8rem;margin-top:4px}
+  .step.done b{text-decoration:line-through;color:var(--muted)}
+  .tag{display:inline-block;font-size:.7rem;font-weight:700;letter-spacing:.04em;padding:2px 8px;border-radius:999px;margin-bottom:4px}
+  .t-now{background:#4a1612;color:#ff9b93} .t-soon{background:#4a3410;color:#ffd08a} .t-later{background:#163a27;color:#8ee6b6}
+  label{display:block;font-size:.88rem;color:var(--muted);margin:10px 0 4px}
+  input[type=text],textarea{width:100%;background:var(--panel2);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;color:var(--ink);font:inherit}
+  input[type=text]:focus,textarea:focus{outline:none;border-color:var(--green)}
+  textarea{min-height:70px;resize:vertical}
+  .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .msg{background:var(--panel2);border:1px dashed var(--line);border-radius:12px;padding:12px;white-space:pre-wrap;word-break:break-word;font-size:.95rem;margin:10px 0}
+  .btns{display:flex;gap:8px;flex-wrap:wrap}
+  .btn{border:none;border-radius:10px;padding:10px 14px;font:inherit;font-weight:700;font-size:.9rem;cursor:pointer}
+  .b-green{background:var(--green);color:#06210f} .b-ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+  .tabs{display:flex;gap:6px;margin-bottom:6px;flex-wrap:wrap}
+  .tabs button{background:var(--panel2);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:6px 12px;font:inherit;font-size:.85rem;cursor:pointer}
+  .tabs button.on{background:var(--green);border-color:var(--green);color:#06210f;font-weight:700}
+  .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--green);color:#06210f;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;transition:opacity .2s;pointer-events:none}
+  .toast.show{opacity:1}
+  .done-banner{display:none;text-align:center;background:#123322;border:1px solid var(--green-d);border-radius:var(--radius);padding:18px;margin-bottom:14px}
+  .done-banner b{font-size:1.2rem}
+  .note{font-size:.82rem;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:.8rem;margin-top:30px}
+  footer a{color:var(--muted)}
+  .hide{display:none}
+  @media(max-width:520px){.row{grid-template-columns:1fr}.hero h1{font-size:1.4rem}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <svg viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#27c27a"/><path d="M20 8l10 4v7c0 7-4.4 11.6-10 13-5.6-1.4-10-6-10-13v-7z" fill="#0f1512"/><path d="M20 14v7l4 3" stroke="#27c27a" stroke-width="2.6" fill="none" stroke-linecap="round"/></svg>
+    <div class="brand">FirstHour<small>Hacked? Your rescue kit for the first hour</small></div>
+  </header>
+
+  <!-- HOME -->
+  <section id="home">
+    <div class="hero">
+      <h1>Breathe. We'll fix this in the right order.</h1>
+      <p>The first hour after a hack decides how much you lose. Pick what happened and follow the steps.</p>
+    </div>
+    <h2>What happened?</h2>
+    <div class="grid" id="choices"></div>
+    <p class="note" style="margin-top:16px">🔒 Everything stays on your phone. FirstHour has no server and sends nothing anywhere.</p>
+  </section>
+
+  <!-- PLAN -->
+  <section id="plan" class="hide">
+    <div class="topbar">
+      <button class="back" id="back">← Start over</button>
+      <span class="clock" id="clock">⏱ 00:00 since you started</span>
+    </div>
+    <h2 id="pTitle" style="margin-top:0"></h2>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="ptext" id="ptext"></div>
+
+    <div class="done-banner" id="doneBanner"><b>✅ You did it.</b><p style="margin:6px 0 0">Every step is done. Download your incident report below and keep it safe.</p></div>
+
+    <h2>1 · Do these now, in order</h2>
+    <div class="alert" id="pAlert"></div>
+    <div class="card" id="steps"></div>
+
+    <h2>2 · Warn people (we wrote it for you)</h2>
+    <div class="card">
+      <div class="row">
+        <div><label for="fName">Your name</label><input type="text" id="fName" placeholder="e.g. Tolu Adeyemi"></div>
+        <div><label for="fAlt">Another way to reach you</label><input type="text" id="fAlt" placeholder="e.g. my other line 0803..."></div>
+      </div>
+      <div class="tabs" id="msgTabs" style="margin-top:14px"></div>
+      <div class="msg" id="msgOut"></div>
+      <div class="btns">
+        <button class="btn b-green" id="copyMsg">Copy message</button>
+        <button class="btn b-ghost" id="smsMsg">Send by SMS</button>
+        <button class="btn b-ghost" id="shareMsg">Share…</button>
+      </div>
+      <p class="note" id="msgNote"></p>
+    </div>
+
+    <h2>3 · Your incident report</h2>
+    <div class="card">
+      <p class="note" style="margin-top:0">Banks, telcos and the police will ask for these details. FirstHour adds a timeline of every step you tick, with the exact time.</p>
+      <label for="fWhat">What happened, in your own words</label>
+      <textarea id="fWhat" placeholder="e.g. Someone messaged me pretending to be my cousin and asked for the 6-digit code I got by SMS…"></textarea>
+      <div id="moneyFields" class="row">
+        <div><label for="fAmt">Amount lost (₦), if any</label><input type="text" id="fAmt" placeholder="e.g. 50,000"></div>
+        <div><label for="fRecv">Account you sent it to (name, number, bank)</label><input type="text" id="fRecv" placeholder="e.g. John Doe, 0123456789, XYZ Bank"></div>
+      </div>
+      <div class="msg" id="reportOut"></div>
+      <div class="btns">
+        <button class="btn b-green" id="dlReport">Download report</button>
+        <button class="btn b-ghost" id="copyReport">Copy report</button>
+      </div>
+    </div>
+
+    <h2>4 · Lock it down so it never happens again</h2>
+    <div class="card" id="lock"></div>
+  </section>
+
+  <footer>
+    FirstHour gives general safety steps, not legal or bank advice. For your bank, always use the number on the back of your card or in the official app.<br>
+    Built for Zura Hack: Beta Edition · <a href="https://github.com/theguynextd0r/firsthour">Source code</a>
+  </footer>
+</div>
+<div class="toast" id="toast">Copied ✓</div>
+
+<script>
+const SCENARIOS = {
+  whatsapp: {
+    icon:"💬", title:"My WhatsApp was hacked", sub:"Or I gave someone my 6-digit WhatsApp code",
+    alert:"Hackers use your account to beg your contacts for money, fast. Warning your contacts is as urgent as getting the account back.",
+    money:false,
+    steps:[
+      {t:"now", h:"Warn your closest contacts by SMS or call", p:"Use SMS or another app, not the hacked WhatsApp. Tell family, close friends and any groups' admins: 'If I ask for money on WhatsApp, it's not me.' Your message is ready in section 2."},
+      {t:"now", h:"Log back in to take your account back", p:"Open WhatsApp on your phone and verify your number with the SMS code. Re-registering logs the hacker out of your account."},
+      {t:"now", h:"Never share the new code with anyone", p:"WhatsApp, your bank and your friends never need your 6-digit code. If anyone asks for it right now, it's the hacker."},
+      {t:"soon", h:"If WhatsApp asks for a PIN you didn't set", p:"The hacker turned on two-step verification. Tap 'Forgot PIN'. If you have no recovery email, WhatsApp may make you wait 7 days. Keep warning contacts while you wait."},
+      {t:"soon", h:"Remove unknown linked devices", p:"WhatsApp → Settings → Linked devices. Log out of any computer or browser you don't recognise."},
+      {t:"soon", h:"Contact WhatsApp support if you're stuck", p:"WhatsApp → Settings → Help → Contact us. Explain that your account was stolen."},
+      {t:"later", h:"Check if anyone sent money to the hacker", p:"Ask contacts if anyone paid. Anyone who did should call their bank immediately with the receiving account number."}
+    ]
+  },
+  money: {
+    icon:"💸", title:"I sent money to a scammer", sub:"Or I shared my bank OTP, PIN or card details",
+    alert:"Speed matters. Call your bank first. The sooner they act, the better the chance of stopping or tracing the money.",
+    money:true,
+    steps:[
+      {t:"now", h:"Call your bank's fraud line right now", p:"Use the number on the back of your card or inside your official bank app, never a number from the scammer's message. Ask them to block your card, restrict the account and flag the transfer."},
+      {t:"now", h:"Change your banking app password and PIN", p:"If you shared any login detail, PIN or OTP, change them now from inside the official app."},
+      {t:"now", h:"Save the evidence before it disappears", p:"Screenshot the chats, the scammer's number, the receiving account name, number and bank, and your transaction receipt. Don't delete anything."},
+      {t:"soon", h:"Stop talking to the scammer", p:"Don't send more money to 'unlock', 'reverse' or 'release' anything. That's how a second scam starts."},
+      {t:"soon", h:"Visit your bank branch with your report", p:"Bring your ID, the evidence and the incident report from section 3. Ask for a reference number for your complaint."},
+      {t:"later", h:"Report to the police", p:"Make a report at a police station with your evidence. Your bank may ask for a copy of the police report."},
+      {t:"later", h:"Beware of 'recovery agents'", p:"People who promise to recover your money for a fee are almost always scammers too."}
+    ]
+  },
+  sim: {
+    icon:"📵", title:"My SIM suddenly stopped working", sub:"'No service' or 'SIM not registered' without warning",
+    alert:"A SIM that dies without warning can be a SIM swap: someone moved your number to their SIM to receive your bank OTPs.",
+    money:false,
+    steps:[
+      {t:"now", h:"Call your network from another phone", p:"Ask them if your SIM was recently replaced and to block the line if you didn't request it."},
+      {t:"now", h:"Call your bank and freeze your accounts", p:"Tell them your number may have been taken over. Ask them to block transfers, cards and app access for now. Use the number on your card."},
+      {t:"now", h:"Check your bank and email from another device", p:"Look for transfers, password-change emails or new-device alerts you didn't make."},
+      {t:"soon", h:"Get your number back", p:"Visit your network's service centre with a valid ID and request a replacement SIM for your number."},
+      {t:"soon", h:"Re-secure every account tied to the number", p:"Once your SIM works, change passwords for email, bank apps and WhatsApp, and turn on two-step verification."},
+      {t:"later", h:"Warn contacts and report", p:"Tell close contacts your number was compromised, and report any losses to your bank and the police."}
+    ]
+  }
+};
+const LOCK = [
+  ["Turn on WhatsApp two-step verification","WhatsApp → Settings → Account → Two-step verification. Choose a 6-digit PIN only you know."],
+  ["Add a recovery email to WhatsApp","Settings → Account → Email address. It lets you get back in without the 7-day wait."],
+  ["Use a different PIN for your bank app, SIM and phone","If one leaks, the others stay safe."],
+  ["Remember the golden rule","Nobody genuine (not your bank, not WhatsApp, not 'your cousin') needs your OTP, PIN or 6-digit code."],
+  ["Teach one person today","Share this page with someone who'd panic if it happened to them."]
+];
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const KEY = "firsthour-v1";
+let S = { scenario:null, start:null, done:{}, f:{}, tab:0 };
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+function load(){ try{ const v = JSON.parse(localStorage.getItem(KEY)); if (v && v.scenario) S = v; }catch(e){} }
+const fmtTime = ts => new Date(ts).toLocaleTimeString([], {hour:"2-digit", minute:"2-digit"});
+const fmtDate = ts => new Date(ts).toLocaleString([], {day:"numeric", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit"});
+function toast(t){ const el=$("toast"); el.textContent=t; el.classList.add("show"); setTimeout(()=>el.classList.remove("show"),1500); }
+
+// Home choices
+$("choices").innerHTML = Object.entries(SCENARIOS).map(([k,s]) =>
+  `<button class="choice" data-k="${k}"><span class="ic">${s.icon}</span><span><b>${s.title}</b><span>${s.sub}</span></span></button>`).join("");
+document.querySelectorAll(".choice").forEach(b => b.onclick = () => { S = { scenario:b.dataset.k, start:Date.now(), done:{}, f:S.f || {}, tab:0 }; save(); showPlan(); });
+$("back").onclick = () => { if (confirm("Start over? Your ticked steps will be cleared.")) { S.scenario=null; save(); $("plan").classList.add("hide"); $("home").classList.remove("hide"); window.scrollTo(0,0); } };
+
+function showPlan(){
+  const sc = SCENARIOS[S.scenario];
+  $("home").classList.add("hide"); $("plan").classList.remove("hide");
+  $("pTitle").textContent = sc.icon + " " + sc.title;
+  $("pAlert").textContent = "⚠️ " + sc.alert;
+  $("moneyFields").style.display = sc.money ? "" : "none";
+  ["fName","fAlt","fWhat","fAmt","fRecv"].forEach(id => $(id).value = S.f[id] || "");
+  renderSteps(); renderLock(); renderTabs(); renderMsg(); renderReport();
+  window.scrollTo(0,0);
+}
+
+function renderSteps(){
+  const sc = SCENARIOS[S.scenario];
+  const label = {now:"DO NOW", soon:"NEXT", later:"TODAY"};
+  $("steps").innerHTML = sc.steps.map((s,i) => {
+    const d = S.done[i];
+    return `<div class="step ${d?"done":""}"><input type="checkbox" data-i="${i}" ${d?"checked":""} aria-label="Mark step ${i+1} done"><div><span class="tag t-${s.t}">${label[s.t]}</span><b>${i+1}. ${esc(s.h)}</b><p>${esc(s.p)}</p>${d?`<div class="when">✓ Done at ${fmtTime(d)}</div>`:""}</div></div>`;
+  }).join("");
+  document.querySelectorAll("#steps input").forEach(cb => cb.onchange = () => {
+    const i = cb.dataset.i; if (cb.checked) S.done[i] = Date.now(); else delete S.done[i];
+    save(); renderSteps(); renderReport();
+  });
+  const n = Object.keys(S.done).length, total = sc.steps.length;
+  $("bar").style.width = (n/total*100) + "%";
+  $("ptext").textContent = `${n} of ${total} steps done`;
+  $("doneBanner").style.display = n === total ? "block" : "none";
+}
+
+function renderLock(){
+  $("lock").innerHTML = LOCK.map(([h,p]) => `<div class="step"><div><b>🔐 ${esc(h)}</b><p>${esc(p)}</p></div></div>`).join("");
+}
+
+function messages(){
+  const name = S.f.fName || "[your name]", alt = S.f.fAlt || "[another number]";
+  const today = new Date().toLocaleDateString([], {day:"numeric", month:"short"});
+  const sc = S.scenario;
+  if (sc === "whatsapp") return [
+    ["To contacts", `⚠️ URGENT from ${name}: My WhatsApp was hacked today (${today}). If "I" ask you for money, a loan or any 6-digit code on WhatsApp, it is NOT me. Please don't send anything. I'm recovering the account now. Call me on ${alt} to confirm anything.`],
+    ["WhatsApp Status", `🚨 My WhatsApp was hacked on ${today}. Any message from this number asking for money or codes is NOT from me. Please don't pay. — ${name}`],
+    ["Group admins", `Hello admin, this is ${name}. My WhatsApp was hacked on ${today}. Please warn the group not to respond to any money request from my number, and remove me temporarily if needed. You can reach me on ${alt}.`]
+  ];
+  if (sc === "money") return [
+    ["To family", `Hi, it's ${name}. I was scammed today (${today}) and I'm sorting it out with my bank. If anyone contacts you claiming to be from my bank or "helping recover" my money, don't send them anything. Call me on ${alt}.`],
+    ["Warn others", `⚠️ Scam alert from ${name}: I lost money today to a scam. Never share your OTP, PIN or card details with anyone. Not your bank, not "customer care", not a friend. Always call your bank on the number on your card.`]
+  ];
+  return [
+    ["To contacts", `⚠️ From ${name}: My phone line may have been taken over (SIM swap) on ${today}. If you get calls or messages from my number asking for money or codes, it's NOT me. Reach me on ${alt}.`],
+    ["Warn others", `⚠️ If your SIM suddenly shows "No service", call your network and your bank from another phone immediately. It could be a SIM swap. — ${name}`]
+  ];
+}
+function renderTabs(){
+  const m = messages(); if (S.tab >= m.length) S.tab = 0;
+  $("msgTabs").innerHTML = m.map((x,i) => `<button class="${i===S.tab?"on":""}" data-t="${i}">${esc(x[0])}</button>`).join("");
+  document.querySelectorAll("#msgTabs button").forEach(b => b.onclick = () => { S.tab = +b.dataset.t; save(); renderTabs(); renderMsg(); });
+  $("msgNote").textContent = S.scenario === "whatsapp" ? "Tip: send the first message by SMS or another app, since your WhatsApp may still be in the hacker's hands." : "";
+}
+function renderMsg(){ $("msgOut").textContent = messages()[S.tab][1]; }
+
+function reportText(){
+  const sc = SCENARIOS[S.scenario], f = S.f;
+  const lines = [
+    "INCIDENT REPORT — " + sc.title.toUpperCase(),
+    "Prepared with FirstHour",
+    "",
+    "Name: " + (f.fName || "-"),
+    "Alternative contact: " + (f.fAlt || "-"),
+    "Response started: " + fmtDate(S.start),
+    ""
+  ];
+  if (sc.money) { lines.push("Amount lost: ₦" + (f.fAmt || "-"), "Receiving account: " + (f.fRecv || "-"), ""); }
+  lines.push("WHAT HAPPENED", f.fWhat || "-", "", "ACTIONS TAKEN (TIMELINE)");
+  const done = Object.entries(S.done).sort((a,b) => a[1]-b[1]);
+  if (!done.length) lines.push("- No steps marked yet");
+  done.forEach(([i,ts]) => lines.push(`- ${fmtTime(ts)}  ${sc.steps[i].h}`));
+  return lines.join("\n");
+}
+function renderReport(){ $("reportOut").textContent = reportText(); }
+
+["fName","fAlt","fWhat","fAmt","fRecv"].forEach(id => $(id).addEventListener("input", e => { S.f[id] = e.target.value; save(); renderMsg(); renderReport(); }));
+
+async function copy(t){
+  try { await navigator.clipboard.writeText(t); }
+  catch(e){ const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); ta.remove(); }
+  toast("Copied ✓");
+}
+$("copyMsg").onclick = () => copy(messages()[S.tab][1]);
+$("smsMsg").onclick = () => { location.href = "sms:?&body=" + encodeURIComponent(messages()[S.tab][1]); };
+$("shareMsg").onclick = async () => { const t = messages()[S.tab][1]; if (navigator.share) { try { await navigator.share({text:t}); } catch(e){} } else copy(t); };
+$("copyReport").onclick = () => copy(reportText());
+$("dlReport").onclick = () => {
+  const blob = new Blob([reportText()], {type:"text/plain"});
+  const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "incident-report.txt"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); toast("Report downloaded ✓");
+};
+
+setInterval(() => {
+  if (!S.start || $("plan").classList.contains("hide")) return;
+  const s = Math.floor((Date.now() - S.start) / 1000), m = Math.floor(s/60), h = Math.floor(m/60);
+  $("clock").textContent = "⏱ " + (h ? h + "h " : "") + String(m%60).padStart(2,"0") + ":" + String(s%60).padStart(2,"0") + " since you started";
+}, 1000);
+
+load(); if (S.scenario) showPlan();
+</script>
+</body>
+</html>
