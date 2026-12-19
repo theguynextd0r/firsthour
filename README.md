@@ -1,4 +1,4 @@
-![FirstHour: Hacked? Your rescue kit for the first hour](banner.png)
+!\[FirstHour: Hacked? Your rescue kit for the first hour](banner.png)
 
 # FirstHour: Hacked? Your rescue kit for the first hour
 
@@ -6,11 +6,11 @@
 
 🔗 **Live app:** https://theguynextd0r.github.io/firsthour/
 🏆 Built for **Zura Hack: Beta Edition** · Social Impact track · #zurahack
-🎬 Demo video: *(add your X post link here)*
+🎬 Demo video: *https://x.com/theguynextd0r/status/2134198024280678814*
 
----
 
-## The problem
+
+The problem
 
 In Nigeria, WhatsApp is how families, friends and businesses talk, which makes it a prime target. A common attack: someone pretending to be a friend asks for "the 6-digit code I sent you by mistake". Once you share it, the hacker takes over your WhatsApp and messages all your contacts asking for urgent money. Similar panics follow bank OTP scams and SIM swaps.
 
@@ -34,8 +34,8 @@ FirstHour applies basic **incident response** (contain → recover → communica
 
 ## Limitations
 
-- It gives general safety steps, not legal or banking advice. App menus can change over time.
-- It never lists bank phone numbers; users are told to use the number on their card or in their official app, because scammers spread fake "customer care" numbers.
+* It gives general safety steps, not legal or banking advice. App menus can change over time.
+* It never lists bank phone numbers; users are told to use the number on their card or in their official app, because scammers spread fake "customer care" numbers.
 
 ## Run it yourself
 
@@ -43,13 +43,14 @@ Download `index.html` and open it in any browser. That's it.
 
 ## Credits
 
-- **Built with:** plain HTML, CSS and JavaScript. No frameworks, libraries or external APIs.
-- **Hosting:** GitHub Pages
-- **AI tools:** Claude (Anthropic) was used as a coding assistant and to help write this README, the demo script and the post.
-- **Research:** public safety guidance on WhatsApp account recovery and SIM-swap fraud from tech and news publications (Techpoint Africa, Kaspersky, Nairametrics/NITDA advisory, The Guardian Nigeria)
-- **Demo video:** recorded with Windows Snipping Tool; edited and narrated with Claude (Anthropic) using the open-source [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) text-to-speech model (voice "af_heart") via the [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) library
-- **Logo and graphics:** created with Claude (Anthropic)
+* **Built with:** plain HTML, CSS and JavaScript. No frameworks, libraries or external APIs.
+* **Hosting:** GitHub Pages
+* **AI tools:** Claude (Anthropic) was used as a coding assistant and to help write this README, the demo script and the post.
+* **Research:** public safety guidance on WhatsApp account recovery and SIM-swap fraud from tech and news publications (Techpoint Africa, Kaspersky, Nairametrics/NITDA advisory, The Guardian Nigeria)
+* **Demo video:** recorded with Windows Snipping Tool; edited and narrated with Claude (Anthropic) using the open-source [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) text-to-speech model (voice "af\_heart") via the [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) library
+* **Logo and graphics:** created with Claude (Anthropic)
 
 ## Author
 
 Built solo by [@theguynextd0r](https://github.com/theguynextd0r) for Zura Hack: Beta Edition, December 2026.
+
