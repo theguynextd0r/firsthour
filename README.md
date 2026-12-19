@@ -1,9 +1,12 @@
-# 🛡️ FirstHour: Hacked? Your rescue kit for the first hour
+![FirstHour: Hacked? Your rescue kit for the first hour](banner.png)
+
+# FirstHour: Hacked? Your rescue kit for the first hour
 
 **When your WhatsApp is hijacked, you've sent money to a scammer, or your SIM suddenly dies, FirstHour tells you exactly what to do, in the right order, and writes your warning messages and incident report for you.**
 
 🔗 **Live app:** https://theguynextd0r.github.io/firsthour/
 🏆 Built for **Zura Hack: Beta Edition** · Social Impact track · #zurahack
+🎬 Demo video: *(add your X post link here)*
 
 ---
 
@@ -44,7 +47,8 @@ Download `index.html` and open it in any browser. That's it.
 - **Hosting:** GitHub Pages
 - **AI tools:** Claude (Anthropic) was used as a coding assistant and to help write this README, the demo script and the post.
 - **Research:** public safety guidance on WhatsApp account recovery and SIM-swap fraud from tech and news publications (Techpoint Africa, Kaspersky, Nairametrics/NITDA advisory, The Guardian Nigeria)
-- **Video:** Windows Snipping Tool (screen recording) and Clipchamp (editing and captions)
+- **Demo video:** recorded with Windows Snipping Tool; edited and narrated with Claude (Anthropic) using the open-source [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) text-to-speech model (voice "af_heart") via the [kokoro-onnx](https://github.com/thewh1teagle/kokoro-onnx) library
+- **Logo and graphics:** created with Claude (Anthropic)
 
 ## Author
 
